@@ -13,7 +13,6 @@ Na stronie placeholdery są widoczne jako **żółte znaczniki** (`[DO UZUPEŁNI
 | `formEndpoint` | adres formularza z Formspree | formularz w `/kontakt/` |
 | `analytics` | Umami lub Plausible (README, sekcja 7) | wszystkie strony |
 | `social.facebook`, `instagram`, `tiktok` | adresy profili (puste = ukryte w danych, widoczny placeholder w stopce) | stopka, `sameAs` |
-| `social.linkedinFounder` | profil LinkedIn Grzegorza | `sameAs` osoby |
 | `social.googleBusiness` | link do profilu Google | `sameAs` |
 | `verification.google`, `bing` | kody weryfikacyjne | meta tagi, `BingSiteAuth.xml` |
 | `siteUrl` | docelowa domena (po starcie) | canonical, OG, JSON-LD w plikach źródłowych |
@@ -35,6 +34,7 @@ Na stronie placeholdery są widoczne jako **żółte znaczniki** (`[DO UZUPEŁNI
 | Anna Kowalczyk | angielski | `oferta/angielski/`, `oferta/index.html`, `zespol/index.html` |
 | Magdalena Wiśniewska | polski | `oferta/polski/`, `oferta/index.html`, `zespol/index.html` |
 | Tomasz Zieliński | fizyka | `oferta/fizyka/`, `oferta/index.html`, `zespol/index.html` |
+| (brak — do uzupełnienia) | chemia, biologia, geografia, niemiecki | `oferta/chemia/`, `oferta/biologia/`, `oferta/geografia/`, `oferta/niemiecki/`, `oferta/index.html`, `zespol/index.html` |
 
 Dla każdej prawdziwej osoby: wykształcenie, doświadczenie, certyfikaty, zdjęcie. Profil utwórz z `zespol/szablon-profilu/` (instrukcja w komentarzu w pliku) i odkomentuj tam dane `Person`.
 
@@ -42,7 +42,6 @@ Dla każdej prawdziwej osoby: wykształcenie, doświadczenie, certyfikaty, zdję
 
 | Plik | Sekcja |
 |---|---|
-| `index.html` | „Co rodzic wie o zajęciach” — 4 karty: raporty, kontakt, bezpieczeństwo, płatności i odwoływanie |
 | `metoda/index.html` | „Dla rodziców: raporty, kontakt, bezpieczeństwo” — 4 akapity |
 | `cennik/index.html` | „Zasady płatności i odwoływania zajęć” — płatności, odwoływanie, faktury |
 | `faq/index.html` | 2 pytania: „Jak wygląda płatność i odwoływanie zajęć?”, „Czy mogę porozmawiać z prowadzącym…?” (po uzupełnieniu trafią automatycznie do FAQPage) |
@@ -55,6 +54,10 @@ Dla każdej prawdziwej osoby: wykształcenie, doświadczenie, certyfikaty, zdję
 ## F. Kurs maturalny grupowy
 
 `kurs-maturalny-grupowy/index.html`: przedmiot i poziom, liczba osób w grupie, czas trwania, liczba godzin, forma, cena, program, dla kogo, harmonogram; odkomentuj szablon danych `Course` w `<head>`. Uzupełnij też wiersz „Dostępność” w tabeli w `oferta/index.html`.
+
+### F2. Grupy stacjonarne (w planach)
+
+`stacjonarnie/index.html`: tabela „Grupy stacjonarne w skrócie” — miejscowość i miejsce zajęć, przedmioty i poziomy, liczba osób w grupie, termin startu, cena. Gdy grupa ruszy, zmień nagłówek „— w planach” i opisy „w planach” w: `faq/`, `kontakt/`, `o-nas/`, `oferta/`, `index.html` (FAQ), `regulamin/`, `llms.txt`, `llms-full.txt`; dopisz miasto do `areaServed` w `tools/sync-layout.mjs`.
 
 ## G. Dokumenty prawne (wymagają sprawdzenia przez prawnika)
 

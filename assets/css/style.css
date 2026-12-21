@@ -246,6 +246,7 @@ pre code { background: none; padding: 0; color: inherit; }
 .card--link h3 a:focus-visible { outline: none; }
 .card--link:has(h3 a:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .card__icon { width: 44px; height: 44px; border-radius: 10px; background: var(--navy-100); color: var(--navy-700); display: grid; place-items: center; margin-bottom: var(--space-4); font-weight: 800; font-size: 1.05rem; }
+.card__icon svg { width: 24px; height: 24px; display: block; }
 .section--brand .card { background: var(--navy-800); border-color: var(--navy-700); color: var(--navy-100); box-shadow: none; }
 
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-5); counter-reset: step; }

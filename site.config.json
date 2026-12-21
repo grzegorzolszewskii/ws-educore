@@ -4,14 +4,10 @@
   "siteUrl": "https://grzegorzolszewskii.github.io/ws-educore",
 
   "brand": "EduCore",
-  "tagline": "Korepetycje z matematyki, informatyki, angielskiego, polskiego i fizyki — stacjonarnie na Dolnym Śląsku i online w całej Polsce.",
-  "description": "EduCore to szkoła korepetycji założona przez Grzegorza Olszewskiego, nauczyciela matematyki i informatyki w liceum. Uczymy od szkoły podstawowej po studia: indywidualnie, stacjonarnie w województwie dolnośląskim i online w całej Polsce.",
+  "tagline": "Zespół korepetytorów: przedmioty ścisłe, przyrodnicze i języki — od podstawówki po maturę i studia. Korepetycje online w całej Polsce.",
+  "description": "EduCore to zespół korepetytorów, którzy uczą matematyki, informatyki, fizyki, chemii, biologii, geografii, języka polskiego, angielskiego i niemieckiego. Uczymy od szkoły podstawowej i egzaminu ósmoklasisty, przez szkołę średnią i maturę (podstawową i rozszerzoną), po studia: indywidualnie, online w całej Polsce.",
+  "keywords": "zespół korepetytorów, korepetycje online, korepetycje, szkoła korepetycji, korepetycje online matura, matura, egzamin ósmoklasisty",
 
-  "founder": {
-    "name": "Grzegorz Olszewski",
-    "jobTitle": "Założyciel EduCore, nauczyciel matematyki i informatyki",
-    "since": "2018"
-  },
 
   "phone": "[NUMER]",
   "email": "[E-MAIL]",
@@ -34,7 +30,6 @@
     "facebook": "",
     "instagram": "",
     "tiktok": "",
-    "linkedinFounder": "",
     "googleBusiness": ""
   },
 

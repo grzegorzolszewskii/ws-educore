@@ -1,6 +1,6 @@
 # EduCore — strona internetowa
 
-Strona szkoły korepetycji **EduCore** w czystym HTML, CSS i JS. Bez frameworków, bez `npm install`, bez generatorów stron.
+Strona zespołu korepetytorów **EduCore** w czystym HTML, CSS i JS. Bez frameworków, bez `npm install`, bez generatorów stron.
 
 - **Podgląd lokalny:** kliknij dwukrotnie `index.html` (albo dowolny inny plik `.html`). Linki działają także przy otwieraniu z dysku.
 - **Publikacja:** GitHub Pages przez GitHub Actions (`.github/workflows/deploy.yml`), automatycznie po każdym pushu.
@@ -17,8 +17,9 @@ Powiązane pliki:
 
 ```
 index.html                    strona główna
-oferta/                       oferta + 5 przedmiotów (matematyka, informatyka, angielski, polski, fizyka)
+oferta/                       oferta + 9 przedmiotów (matematyka, informatyka, fizyka, chemia, biologia, geografia, polski, angielski, niemiecki)
 kurs-maturalny-grupowy/       kurs grupowy (szablon do uzupełnienia)
+stacjonarnie/                 grupy stacjonarne (w planach, zbieranie zgłoszeń; poza menu, link w stopce)
 cennik/  metoda/  wyniki-i-opinie/  faq/  o-nas/
 kontakt/  kontakt/dziekujemy/ formularz i strona po wysłaniu
 blog/                         lista wpisów + każdy wpis w swoim folderze
@@ -62,7 +63,7 @@ Skrypt generuje sam:
 - **canonical, Open Graph i Twitter Cards** — z `<title>` i `<meta name="description">` strony,
 - **BreadcrumbList** — z widocznych okruszków `<nav class="breadcrumbs">`,
 - **FAQPage** — z pytań w blokach `<div class="faq" data-faq-schema>` (pytania z placeholderami są pomijane),
-- **dane organizacji i założyciela** (`EducationalOrganization` + `LocalBusiness`, `Person`, `WebSite`) — z `site.config.json`.
+- **dane organizacji** (`EducationalOrganization` + `LocalBusiness`, `WebSite`) — z `site.config.json`. Strona celowo nie podaje założyciela (brak pola `founder`). Frazy SEO, których nie ma w treści (np. „szkoła korepetycji”), są tylko w polu `keywords` w configu → JSON-LD.
 
 Dzięki temu dane strukturalne zawsze zgadzają się z treścią i nie trzeba ich pilnować ręcznie.
 
@@ -105,7 +106,7 @@ Zasady:
 ### Dodanie filmu z YouTube (fasada — odtwarzacz ładuje się dopiero po kliknięciu)
 
 1. Pobierz miniaturę filmu i zapisz ją lokalnie, np. `assets/img/yt/rozwiazanie-zadania-2026.jpg` (adres miniatury: `https://i.ytimg.com/vi/ID_FILMU/hqdefault.jpg`). Lokalna kopia sprawia, że przed kliknięciem przeglądarka nie łączy się z serwerami Google (RODO).
-2. W miejscu filmu (np. sekcja „Zobacz, jak tłumaczymy zadania” na stronie głównej) wklej:
+2. W miejscu, gdzie ma być film (np. na stronie przedmiotu albo we wpisie na blogu), wklej:
 
 ```html
 <div class="yt" data-yt-id="ID_FILMU" data-yt-title="Tytuł filmu">
@@ -131,7 +132,7 @@ Szare ramki „[ZDJĘCIE]” zamień na:
 <picture>
   <source srcset="../assets/img/grzegorz-olszewski-korepetytor-matematyki.avif" type="image/avif">
   <source srcset="../assets/img/grzegorz-olszewski-korepetytor-matematyki.webp" type="image/webp">
-  <img src="../assets/img/grzegorz-olszewski-korepetytor-matematyki.jpg" alt="Grzegorz Olszewski, założyciel EduCore, nauczyciel matematyki" width="800" height="1000" loading="lazy">
+  <img src="../assets/img/grzegorz-olszewski-korepetytor-matematyki.jpg" alt="Grzegorz Olszewski, korepetytor matematyki w EduCore" width="800" height="1000" loading="lazy">
 </picture>
 ```
 
@@ -271,12 +272,12 @@ Uwaga: w trybie przedpremierowym SEO w Lighthouse pokaże mniej niż 100, bo str
 
 `node tools/check.mjs` → **25 stron, 73 bloki JSON-LD, 0 błędów** (poprawna składnia, `@context`, dokładnie jeden H1, unikalne tytuły, brak martwych linków).
 
-Typy: `EducationalOrganization` + `LocalBusiness`, `Person`, `WebSite` (każda strona), `BreadcrumbList` (24), `FAQPage` (8), `Service` (5 przedmiotów), `BlogPosting` (5), `Blog`, `OfferCatalog` (cennik), `ContactPage`, `AboutPage`, `ItemList`. Szablony: `Course` (kurs grupowy), `ProfilePage`/`Person` (profil korepetytora), `VideoObject` (README).
+Typy: `EducationalOrganization` + `LocalBusiness`, `WebSite` (każda strona), `Person` (autor wpisów na blogu), `BreadcrumbList` (24), `FAQPage` (8), `Service` (9 przedmiotów), `BlogPosting` (5), `Blog`, `OfferCatalog` (cennik), `ContactPage`, `AboutPage`, `ItemList`. Szablony: `Course` (kurs grupowy), `ProfilePage`/`Person` (profil korepetytora), `VideoObject` (README).
 
 **Rich Results Test i validator.schema.org** działają tylko na publicznym adresie, więc ten krok jest w [CHECKLISTA.md](CHECKLISTA.md). Do sprawdzenia ręcznie przed publikacją możesz wkleić kod strony na [validator.schema.org](https://validator.schema.org/) (opcja „Code snippet”).
 
 Świadome decyzje:
-- `LocalBusiness` nie ma adresu ulicy — siedziba spółki to adres rejestrowy, a zajęcia się tam nie odbywają. Podany jest tylko region (`dolnośląskie`, `PL`) i `areaServed`. Google może pokazać ostrzeżenie „brak address.streetAddress” — to nie błąd.
+- `LocalBusiness` nie ma adresu ulicy — siedziba spółki to adres rejestrowy, a zajęcia się tam nie odbywają. Podany jest tylko region (`dolnośląskie`, `PL`) i `areaServed` (Polska — zajęcia indywidualne są tylko online). Google może pokazać ostrzeżenie „brak address.streetAddress” — to nie błąd.
 - Brak `Review`/`AggregateRating` (zgodnie z wytycznymi Google).
 - Przykładowi nauczyciele (angielski, polski, fizyka) **nie mają** danych `Person`, żeby fikcyjne osoby nie trafiły do wyszukiwarek i modeli AI.
 - Google od 2023 r. pokazuje wyniki rozszerzone FAQ głównie stronom rządowym i medycznym, ale `FAQPage` nadal pomaga modelom AI zrozumieć treść.
@@ -285,7 +286,7 @@ Typy: `EducationalOrganization` + `LocalBusiness`, `Person`, `WebSite` (każda s
 
 ## 9. GEO — widoczność w odpowiedziach AI
 
-- **Spójna encja:** nazwa „EduCore”, ten sam opis i ten sam założyciel na każdej stronie. Akapit „Czym jest EduCore?” jest na stronie głównej, w `/o-nas/`, w `llms.txt` i `llms-full.txt`, a dane encji są w JSON-LD na każdej stronie.
+- **Spójna encja:** nazwa „EduCore”, ten sam opis („zespół korepetytorów”) na każdej stronie. Akapit „Czym jest EduCore?” jest na stronie głównej, w `/o-nas/`, w `llms.txt` i `llms-full.txt`, a dane encji są w JSON-LD na każdej stronie.
 - **Najpierw odpowiedź:** każda strona i wpis zaczyna się od 2–3 zdań z odpowiedzią.
 - **Fakty do cytowania:** tabele (poziomy, PP vs PR, Python vs C++, 1:1 vs grupa, online vs stacjonarnie), konkretne terminy matur 2027, liczby punktów i czas egzaminów.
 - **`/llms.txt` i `/llms-full.txt`:** zwięzły i pełny opis EduCore w Markdown.

@@ -46,7 +46,7 @@ Kolejność ma znaczenie: najpierw domena i HTTPS, potem indeksowanie, potem nar
 - [ ] **IndexNow:** klucz jest w `site.config.json` (`indexNowKey`), a plik klucza jest publikowany automatycznie (`https://twojadomena.pl/<klucz>.txt`). Ustaw zmienną `INDEXNOW=true`, żeby adresy były zgłaszane po każdej publikacji. W Bing Webmaster Tools → IndexNow sprawdź, czy zgłoszenia docierają.
 
 ## 5. Profil Google (Google Business Profile)
-- [ ] Załóż profil firmy jako **firma usługowa bez adresu** (obszar działania: Wrocław, Legnica, województwo dolnośląskie). Nie podawaj adresu siedziby spółki, bo zajęcia się tam nie odbywają.
+- [ ] Załóż profil firmy jako **firma usługowa bez adresu** (obszar działania: województwo dolnośląskie — zajęcia są online, więc rozważ profil dopiero po uruchomieniu grup stacjonarnych). Nie podawaj adresu siedziby spółki, bo zajęcia się tam nie odbywają.
 - [ ] Kategoria np. „Korepetytor” / „Usługi korepetycji”; opis taki sam jak akapit „Czym jest EduCore”.
 - [ ] **NAP identyczny jak na stronie:** nazwa „EduCore”, ten sam telefon, ta sama domena.
 - [ ] Link do profilu wpisz w `social.googleBusiness` (pojawi się w `sameAs`) i podlinkuj go na stronie `/wyniki-i-opinie/`.
@@ -62,7 +62,6 @@ Kolejność ma znaczenie: najpierw domena i HTTPS, potem indeksowanie, potem nar
 ## 7. Linki zewnętrzne (spójna encja)
 - [ ] YouTube (@EduCore-vid): w opisie kanału i w zakładce „Linki” dodaj adres strony. W opisach filmów linkuj do pasujących wpisów i stron przedmiotów.
 - [ ] Social media (Facebook, Instagram, TikTok — jeśli powstaną): ta sama nazwa, opis i link. Adresy wpisz w `social` w configu (trafią do `sameAs`).
-- [ ] LinkedIn Grzegorza: link do `/o-nas/`; adres profilu wpisz w `social.linkedinFounder`.
 - [ ] Katalogi korepetytorów i lokalne katalogi firm: ta sama nazwa i dane kontaktowe co na stronie.
 
 ## 8. Regularnie

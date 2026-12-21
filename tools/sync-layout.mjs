@@ -55,11 +55,21 @@ const NAV = [
 
 const LOGO_MARK = `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="2" y="2" width="44" height="44" rx="11" fill="#1f3d7a"/><circle cx="24" cy="24" r="12" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="4.5" fill="#8fabdb"/></svg>`;
 
+const SUBJECTS = [
+  ["matematyka", "Matematyka"],
+  ["informatyka", "Informatyka"],
+  ["fizyka", "Fizyka"],
+  ["chemia", "Chemia"],
+  ["biologia", "Biologia"],
+  ["geografia", "Geografia"],
+  ["polski", "Polski"],
+  ["angielski", "Angielski"],
+  ["niemiecki", "Niemiecki"],
+];
+
 function orgGraph(c) {
   const S = c.siteUrl;
-  const sameAs = Object.entries(c.social)
-    .filter(([k, v]) => v && k !== "linkedinFounder")
-    .map(([, v]) => v);
+  const sameAs = Object.values(c.social).filter(Boolean);
   const org = {
     "@type": ["EducationalOrganization", "LocalBusiness"],
     "@id": `${S}/#organization`,
@@ -69,33 +79,19 @@ function orgGraph(c) {
     image: `${S}/assets/img/og-default.png`,
     description: c.description,
     slogan: c.tagline,
+    // Frazy SEO niewidoczne w treści (np. „szkoła korepetycji”) — tylko w danych strukturalnych, z site.config.json → keywords.
+    keywords: c.keywords || "",
     legalName: c.company.name,
     taxID: c.company.nip,
-    founder: { "@id": `${S}/o-nas/#grzegorz-olszewski` },
     address: { "@type": "PostalAddress", addressRegion: "dolnośląskie", addressCountry: "PL" },
-    areaServed: [
-      { "@type": "City", name: "Wrocław" },
-      { "@type": "City", name: "Legnica" },
-      { "@type": "AdministrativeArea", name: "województwo dolnośląskie" },
-      { "@type": "Country", name: "Polska" },
-    ],
-    knowsAbout: ["matematyka", "informatyka", "język angielski", "język polski", "fizyka", "matura", "egzamin ósmoklasisty"],
+    // Zajęcia indywidualne tylko online. Grupy stacjonarne są w planach (podstrona stacjonarnie/) — nie dopisuj miast, dopóki nie ruszą.
+    areaServed: [{ "@type": "Country", name: "Polska" }],
+    knowsAbout: ["matematyka", "informatyka", "fizyka", "chemia", "biologia", "geografia", "język polski", "język angielski", "język niemiecki", "matura podstawowa", "matura rozszerzona", "egzamin ósmoklasisty", "korepetycje dla studentów"],
     sameAs,
   };
+  if (!org.keywords) delete org.keywords;
   if (!isTodo(c.phone)) org.telephone = c.phone;
   if (!isTodo(c.email)) org.email = c.email;
-  const person = {
-    "@type": "Person",
-    "@id": `${S}/o-nas/#grzegorz-olszewski`,
-    name: c.founder.name,
-    jobTitle: c.founder.jobTitle,
-    description: `Nauczyciel matematyki i informatyki w liceum, udziela korepetycji od ${c.founder.since} roku. Przygotował ponad 100 uczniów do matury z matematyki i informatyki.`,
-    url: `${S}/o-nas/`,
-    worksFor: { "@id": `${S}/#organization` },
-    knowsAbout: ["matematyka", "matura z matematyki", "informatyka", "matura z informatyki", "Python", "C++", "SQL"],
-  };
-  const pSame = [c.social.linkedinFounder].filter(Boolean);
-  if (pSame.length) person.sameAs = pSame;
   const site = {
     "@type": "WebSite",
     "@id": `${S}/#website`,
@@ -104,7 +100,7 @@ function orgGraph(c) {
     inLanguage: "pl-PL",
     publisher: { "@id": `${S}/#organization` },
   };
-  return JSON.stringify({ "@context": "https://schema.org", "@graph": [org, person, site] });
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [org, site] });
 }
 
 function analytics(c) {
@@ -163,6 +159,7 @@ function footer(c, p, home) {
     ["Facebook", c.social.facebook || "[DO UZUPEŁNIENIA]"],
     ["Instagram", c.social.instagram || "[DO UZUPEŁNIENIA]"],
   ].map(([n, u]) => (isTodo(u) ? `<li>${n}: ${show(u)}</li>` : `<li><a href="${esc(u)}" rel="noopener">${n}</a></li>`)).join("");
+  const subjects = SUBJECTS.map(([slug, name]) => `          <li><a href="${p}oferta/${slug}/">${name}</a></li>`).join("\n");
   return `<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -174,12 +171,9 @@ function footer(c, p, home) {
       <nav aria-label="Oferta">
         <h2>Oferta</h2>
         <ul>
-          <li><a href="${p}oferta/matematyka/">Matematyka</a></li>
-          <li><a href="${p}oferta/informatyka/">Informatyka</a></li>
-          <li><a href="${p}oferta/angielski/">Angielski</a></li>
-          <li><a href="${p}oferta/polski/">Polski</a></li>
-          <li><a href="${p}oferta/fizyka/">Fizyka</a></li>
+${subjects}
           <li><a href="${p}kurs-maturalny-grupowy/">Kurs maturalny grupowy</a></li>
+          <li><a href="${p}stacjonarnie/">Grupy stacjonarne</a></li>
           <li><a href="${p}cennik/">Cennik</a></li>
         </ul>
       </nav>
@@ -200,8 +194,7 @@ function footer(c, p, home) {
           <li>Telefon: <a href="${telHref(c.phone)}" data-track="stopka">${show(c.phone)}</a></li>
           <li>E-mail: <a href="${mailHref(c.email)}" data-track="stopka">${show(c.email)}</a></li>
           ${social}
-          <li>Stacjonarnie: województwo dolnośląskie</li>
-          <li>Online: cała Polska</li>
+          <li>Zajęcia: online, cała Polska</li>
         </ul>
       </div>
     </div>
@@ -245,7 +238,7 @@ function pageMeta(c, html, cur, is404) {
     `<meta property="og:image" content="${ogImage}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="EduCore — korepetycje z matematyki, informatyki, angielskiego, polskiego i fizyki">`,
+    `<meta property="og:image:alt" content="EduCore — zespół korepetytorów: przedmioty ścisłe, przyrodnicze i języki">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
