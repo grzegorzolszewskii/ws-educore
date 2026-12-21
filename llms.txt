@@ -14,15 +14,6 @@ Kluczowe fakty:
 ## Oferta
 
 - [Oferta — wszystkie przedmioty i poziomy](https://grzegorzolszewskii.github.io/ws-educore/oferta/): zestawienie przedmiotów, poziomów i form zajęć (1:1 i grupa, online)
-- [Korepetycje z matematyki](https://grzegorzolszewskii.github.io/ws-educore/oferta/matematyka/): od SP po studia, matura podstawowa i rozszerzona 2027 (fakty i terminy)
-- [Korepetycje z informatyki](https://grzegorzolszewskii.github.io/ws-educore/oferta/informatyka/): matura rozszerzona z informatyki (210 min, 50 pkt, przy komputerze), Python, C++, SQL, programowanie na studiach
-- [Korepetycje z języka angielskiego](https://grzegorzolszewskii.github.io/ws-educore/oferta/angielski/): egzamin ósmoklasisty, matura pisemna i ustna, studia
-- [Korepetycje z języka polskiego](https://grzegorzolszewskii.github.io/ws-educore/oferta/polski/): lektury, wypracowanie maturalne (min. 300 słów), matura ustna, egzamin ósmoklasisty
-- [Korepetycje z fizyki](https://grzegorzolszewskii.github.io/ws-educore/oferta/fizyka/): szkoła podstawowa, liceum, matura rozszerzona, fizyka na studiach technicznych
-- [Korepetycje z chemii](https://grzegorzolszewskii.github.io/ws-educore/oferta/chemia/): szkoła podstawowa (kl. 7–8), liceum, matura rozszerzona, chemia na studiach
-- [Korepetycje z biologii](https://grzegorzolszewskii.github.io/ws-educore/oferta/biologia/): szkoła podstawowa (kl. 5–8), liceum, matura rozszerzona (także pod medycynę), studia
-- [Korepetycje z geografii](https://grzegorzolszewskii.github.io/ws-educore/oferta/geografia/): szkoła podstawowa (kl. 5–8), liceum, matura rozszerzona, studia
-- [Korepetycje z języka niemieckiego](https://grzegorzolszewskii.github.io/ws-educore/oferta/niemiecki/): egzamin ósmoklasisty, matura podstawowa, rozszerzona i ustna, studia
 - [Kurs maturalny grupowy](https://grzegorzolszewskii.github.io/ws-educore/kurs-maturalny-grupowy/): w przygotowaniu
 - [Grupy stacjonarne](https://grzegorzolszewskii.github.io/ws-educore/stacjonarnie/): w planach, zbieramy zgłoszenia (województwo dolnośląskie)
 - [Cennik](https://grzegorzolszewskii.github.io/ws-educore/cennik/): stawki za 60 minut dla każdego poziomu i pakiety miesięczne

@@ -55,18 +55,6 @@ const NAV = [
 
 const LOGO_MARK = `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="2" y="2" width="44" height="44" rx="11" fill="#1f3d7a"/><circle cx="24" cy="24" r="12" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="4.5" fill="#8fabdb"/></svg>`;
 
-const SUBJECTS = [
-  ["matematyka", "Matematyka"],
-  ["informatyka", "Informatyka"],
-  ["fizyka", "Fizyka"],
-  ["chemia", "Chemia"],
-  ["biologia", "Biologia"],
-  ["geografia", "Geografia"],
-  ["polski", "Polski"],
-  ["angielski", "Angielski"],
-  ["niemiecki", "Niemiecki"],
-];
-
 function orgGraph(c) {
   const S = c.siteUrl;
   const sameAs = Object.values(c.social).filter(Boolean);
@@ -159,7 +147,6 @@ function footer(c, p, home) {
     ["Facebook", c.social.facebook || "[DO UZUPEŁNIENIA]"],
     ["Instagram", c.social.instagram || "[DO UZUPEŁNIENIA]"],
   ].map(([n, u]) => (isTodo(u) ? `<li>${n}: ${show(u)}</li>` : `<li><a href="${esc(u)}" rel="noopener">${n}</a></li>`)).join("");
-  const subjects = SUBJECTS.map(([slug, name]) => `          <li><a href="${p}oferta/${slug}/">${name}</a></li>`).join("\n");
   return `<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -171,7 +158,7 @@ function footer(c, p, home) {
       <nav aria-label="Oferta">
         <h2>Oferta</h2>
         <ul>
-${subjects}
+          <li><a href="${p}oferta/">Przedmioty i poziomy</a></li>
           <li><a href="${p}kurs-maturalny-grupowy/">Kurs maturalny grupowy</a></li>
           <li><a href="${p}stacjonarnie/">Grupy stacjonarne</a></li>
           <li><a href="${p}cennik/">Cennik</a></li>
